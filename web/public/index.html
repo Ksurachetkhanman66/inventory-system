@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inventory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <header class="sticky top-0 z-10 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <h1 class="text-2xl font-bold flex items-center gap-2">📦 <span>Inventory</span></h1>
+      <a href="#" class="text-sm text-slate-600 hover:text-slate-900">API: <span id="apiBase"></span></a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Add item form -->
+    <section class="bg-white rounded-2xl shadow p-4 md:p-6">
+      <h2 class="text-lg font-semibold mb-4">เพิ่มสินค้า</h2>
+      <form id="create-form" class="grid grid-cols-1 md:grid-cols-6 gap-3">
+        <input id="sku" class="input" placeholder="SKU" required />
+        <input id="name" class="input" placeholder="ชื่อสินค้า" required />
+        <input id="imageUrl" class="input md:col-span-2" placeholder="ลิงก์รูปภาพ (URL)" />
+        <input id="qty" type="number" class="input" placeholder="จำนวนเริ่มต้น" value="0" min="0" />
+        <input id="unit" class="input" placeholder="หน่วย" value="pcs" />
+        <button type="submit" class="btn-primary md:col-span-1">บันทึก</button>
+      </form>
+    </section>
+
+    <!-- Search & page size -->
+    <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <input id="search" class="input w-full md:w-72" placeholder="ค้นหา: ชื่อ หรือ SKU" />
+        <button id="btnSearch" class="btn">ค้นหา</button>
+        <button id="btnClear" class="btn">ล้าง</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="text-sm">แสดงต่อหน้า</label>
+        <select id="pageSize" class="input w-24">
+          <option>12</option>
+          <option selected>24</option>
+          <option>48</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Items grid -->
+    <section class="bg-white rounded-2xl shadow p-4 md:p-6">
+      <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+      <div id="pagination" class="flex items-center justify-center gap-2 mt-6"></div>
+    </section>
+  </main>
+
+  <template id="card-tpl">
+    <article class="group border border-slate-200 rounded-xl overflow-hidden hover:shadow-lg transition">
+      <div class="aspect-[4/3] bg-slate-100 relative overflow-hidden">
+        <img class="w-full h-full object-cover"
+             loading="lazy" referrerpolicy="no-referrer"/>
+      </div>
+      <div class="p-3 space-y-1">
+        <div class="text-xs text-slate-500">SKU: <span data-field="sku"></span></div>
+        <h3 class="font-semibold truncate" data-field="name"></h3>
+        <div class="flex items-center justify-between">
+          <div class="text-sm">คงเหลือ: <span data-field="qty" class="font-semibold"></span> <span data-field="unit" class="text-slate-500"></span></div>
+        </div>
+        <div class="flex items-center gap-2 mt-2">
+          <input type="number" min="1" value="1" class="input h-9 w-20" data-field="amount">
+          <button class="btn-xs" data-act="inc">+ เพิ่ม</button>
+          <button class="btn-xs" data-act="dec">- ลด</button>
+          <button class="btn-xs danger ml-auto" data-act="del">ลบ</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="card-skeleton">
+    <div class="animate-pulse border border-slate-200 rounded-xl overflow-hidden">
+      <div class="aspect-[4/3] bg-slate-200"></div>
+      <div class="p-3 space-y-2">
+        <div class="h-4 bg-slate-200 rounded"></div>
+        <div class="h-4 bg-slate-200 rounded w-2/3"></div>
+        <div class="h-8 bg-slate-200 rounded"></div>
+      </div>
+    </div>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
